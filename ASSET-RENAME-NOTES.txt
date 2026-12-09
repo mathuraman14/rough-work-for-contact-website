@@ -1,0 +1,8 @@
+Image asset update
+
+Filename prefix token: img_73psq42hw6ka_
+All public favicon variants now use this prefix under /favicons/.
+Other image assets are under /assets/ and use the same prefix.
+HTML, manifest.json, and browserconfig.xml references were updated.
+This naming is only obscurity, not encryption or access control. Anyone who discovers a URL or inspects the page can still retrieve the image.
+To keep Worker source out of Pages, use the build command in CLOUDFLARE-BUILD-COMMAND.txt.

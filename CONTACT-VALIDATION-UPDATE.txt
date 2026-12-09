@@ -1,0 +1,13 @@
+Contact validation update
+
+Frontend and Worker now enforce matching method-specific contact formats.
+
+LinkedIn: direct public profile URLs on linkedin.com/in, including country subdomains. lnkd.in short links are deliberately rejected with a request for the direct profile URL because their destination cannot be confirmed without following an external redirect.
+WhatsApp: international phone number, wa.me/<number>, wa.me/message/<code>, or api.whatsapp.com/send?phone=<number>. Group invitation links are not accepted as individual contact details.
+Email: practical syntax validation, with optional mailto: prefix. This does not prove mailbox existence.
+Zoom: 9-11 digit meeting ID (9-digit legacy IDs accepted), zoom.us/j/<id>, or zoom.us/my/<name>, including organization subdomains under zoom.us.
+Other: free-form contact details accepted; if the value looks like a URL, only http/https URLs are accepted.
+
+Limits: contact detail max 180 characters, matching the existing input and Worker storage validation. No URL is fetched or expanded server-side. These checks validate format/domain, not account existence or ownership.
+
+Test before enabling submissions. The Worker currently includes development.amanmathur.in in its Turnstile hostname allowlist; retain/adjust this as environments are added.

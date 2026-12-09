@@ -1,0 +1,11 @@
+name = "aman-contact-api"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+
+[[r2_buckets]]
+binding = "CONTACT_BUCKET"
+bucket_name = "aman-contact-requests"
+
+[vars]
+CONTACT_FORM_ENABLED = "false"
+ALLOWED_ORIGINS = "https://amanmathur.in,https://www.amanmathur.in"

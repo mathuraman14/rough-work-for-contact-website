@@ -1,0 +1,8 @@
+Cloudflare Pages build settings for this repository
+Framework preset: None
+Build command:
+rm -rf public && mkdir -p public && cp -R index.html contact favicons assets manifest.json browserconfig.xml public/
+
+Build output directory: public
+
+This command intentionally does not copy the worker/ directory. The favicon and image assets are published under /favicons/ and /assets/.
