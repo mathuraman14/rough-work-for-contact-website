@@ -1,0 +1,8 @@
+REVIEW BUILD — NOT DEPLOYED
+
+This ZIP is a local integration artifact only.
+- No GitHub push was performed.
+- No Cloudflare Pages deployment was performed.
+- No Worker deployment or Cloudflare dashboard configuration was changed.
+- CONTACT_FORM_ENABLED remains false in worker/wrangler.toml.
+- Do not enable the contact form until the dedicated testing phase and explicit approval.

@@ -1,0 +1,11 @@
+CONTACT UI UPDATE — REVIEW BUILD ONLY
+
+Changes in this update:
+- Added method-specific helper guidance below the contact detail field for LinkedIn, WhatsApp, Email, Zoom, Discord, Instagram, and Other.
+- Kept the existing method-specific placeholder behavior.
+- Restored the privacy disclaimer panel from the previous contact page, with the existing Lovable privacy sentence moved into that panel.
+- Removed the standalone privacy sentence from the bottom of the form to avoid duplication.
+
+No homepage, theme, navigation, card, typography, color, Worker, validation, Turnstile, or deployment configuration changes were made in this update.
+
+This package is for local UI review only. It has not been deployed or pushed to GitHub.

@@ -1,13 +1,12 @@
-Contact validation update
+Contact validation rules in this integration
 
-Frontend and Worker now enforce matching method-specific contact formats.
+The frontend and Worker validate the same method-specific contact formats:
+- LinkedIn: direct linkedin.com/in profile URL, including supported country subdomains. lnkd.in short links are rejected.
+- WhatsApp: international phone number, wa.me/<number>, wa.me/message/<code>, or api.whatsapp.com/send?phone=<number>.
+- Email: practical email syntax validation; this does not verify mailbox existence.
+- Zoom: 9–11 digit meeting ID, zoom.us/j/<id>, or zoom.us/my/<name>, including organization subdomains.
+- Discord: username (2–32 characters, letters/numbers/underscore/period with basic period restrictions) or direct discord.com/users/<numeric-id> URL.
+- Instagram: username (up to 30 characters) or direct instagram.com/<username> profile URL.
+- Other: free-form contact detail; URL-like values must use valid HTTP/HTTPS URLs.
 
-LinkedIn: direct public profile URLs on linkedin.com/in, including country subdomains. lnkd.in short links are deliberately rejected with a request for the direct profile URL because their destination cannot be confirmed without following an external redirect.
-WhatsApp: international phone number, wa.me/<number>, wa.me/message/<code>, or api.whatsapp.com/send?phone=<number>. Group invitation links are not accepted as individual contact details.
-Email: practical syntax validation, with optional mailto: prefix. This does not prove mailbox existence.
-Zoom: 9-11 digit meeting ID (9-digit legacy IDs accepted), zoom.us/j/<id>, or zoom.us/my/<name>, including organization subdomains under zoom.us.
-Other: free-form contact details accepted; if the value looks like a URL, only http/https URLs are accepted.
-
-Limits: contact detail max 180 characters, matching the existing input and Worker storage validation. No URL is fetched or expanded server-side. These checks validate format/domain, not account existence or ownership.
-
-Test before enabling submissions. The Worker currently includes development.amanmathur.in in its Turnstile hostname allowlist; retain/adjust this as environments are added.
+Contact detail is limited to 180 characters and message to 300 characters in the V2 form. No user-supplied URL is fetched or expanded. These checks validate format, not account existence or ownership.
