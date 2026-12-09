@@ -1,0 +1,7 @@
+Contact Worker method expansion
+- Existing API path and R2 storage behavior are retained.
+- Allowed methods: LinkedIn, WhatsApp, Email, Zoom, Discord, Instagram, Other.
+- Discord accepts a username or a direct discord.com/users/<numeric-id> profile URL.
+- Instagram accepts a username or a direct instagram.com/<username> profile URL.
+- The contact form sends a real Turnstile token to the existing Worker.
+- CONTACT_FORM_ENABLED remains false; test only in the planned testing phase.

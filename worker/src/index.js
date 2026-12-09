@@ -82,18 +82,29 @@ function validateContact(method, raw) {
 
   if (method === "Discord") {
     const url = parseWebUrl(value);
-    if (url && ["discord.com", "www.discord.com"].includes(url.hostname.toLowerCase()) && /^\/users\/\d{17,20}\/?$/.test(url.pathname)) return null;
+    const host = url?.hostname.toLowerCase();
+    if (url && (host === "discord.com" || host === "discordapp.com") && /^\/users\/\d{17,20}\/?$/.test(url.pathname)) return null;
     const username = value.replace(/^@/, "");
-    if (/^[a-z0-9_.]{2,32}$/i.test(username) && !username.startsWith(".") && !username.endsWith(".") && !username.includes("..")) return null;
-    return "Enter your Discord username or a discord.com/users profile link.";
+    const validUsername = username.length >= 2 && username.length <= 32 &&
+      /^[a-z0-9][a-z0-9_.]*[a-z0-9]$/i.test(username) &&
+      !username.includes("..");
+    return validUsername ? null : "Enter a Discord username or a discord.com/users/… profile link.";
   }
 
   if (method === "Instagram") {
     const url = parseWebUrl(value);
-    if (url && ["instagram.com", "www.instagram.com"].includes(url.hostname.toLowerCase()) && /^\/[A-Za-z0-9._]{1,30}\/?$/.test(url.pathname)) return null;
+    const host = url?.hostname.toLowerCase();
+    if (url && (host === "instagram.com" || host === "www.instagram.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      if (parts.length === 1) {
+        const handle = parts[0] || "";
+        if (handle.length <= 30 && /^[A-Za-z0-9._]+$/.test(handle) && !handle.startsWith(".") && !handle.endsWith(".") && !handle.includes("..")) return null;
+      }
+    }
     const username = value.replace(/^@/, "");
-    if (/^[A-Za-z0-9._]{1,30}$/.test(username)) return null;
-    return "Enter your Instagram username or instagram.com profile link.";
+    const validUsername = username.length >= 1 && username.length <= 30 &&
+      /^[A-Za-z0-9._]+$/.test(username) && !username.startsWith(".") && !username.endsWith(".") && !username.includes("..");
+    return validUsername ? null : "Enter an Instagram username or direct instagram.com profile link.";
   }
 
   if (method === "Other") {
